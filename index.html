@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Copier</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(-45deg, #1a1a1a, #000000, #1a1a1a, #0d0d0d);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .container {
+            background: linear-gradient(-45deg, #1a1a1a, #2a2a2a, #1a1a1a, #0d0d0d);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #ffffff;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 28px;
+        }
+
+        .text-box {
+            background: #000000;
+            border: 2px solid #333;
+            border-radius: 8px;
+            padding: 40px;
+            margin-bottom: 20px;
+            min-height: 150px;
+            word-wrap: break-word;
+            font-size: 32px;
+            color: #ffffff;
+            line-height: 1.6;
+            text-align: center;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #666666;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 102, 102, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .feedback {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+            color: #4caf50;
+            font-weight: 600;
+            min-height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>KIKO KEY</h1>
+        <div class="text-box" id="textBox">Edit this text in the code</div>
+        <button onclick="copyText()">Copy to Clipboard</button>
+        <div class="feedback" id="feedback"></div>
+    </div>
+
+    <script>
+        function copyText() {
+            const textBox = document.getElementById('textBox');
+            const feedback = document.getElementById('feedback');
+            
+            navigator.clipboard.writeText(textBox.textContent).then(() => {
+                feedback.textContent = '✓ Copied!';
+                feedback.style.color = '#4caf50';
+                setTimeout(() => {
+                    feedback.textContent = '';
+                }, 2000);
+            }).catch(() => {
+                feedback.textContent = 'Failed to copy';
+                feedback.style.color = '#f44336';
+            });
+        }
+    </script>
+</body>
+</html>
